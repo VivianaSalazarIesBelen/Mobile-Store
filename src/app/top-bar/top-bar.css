@@ -1,0 +1,33 @@
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background-color: #1976d2; /* azul */
+  padding: 16px 24px;
+}
+
+.title {
+  color: white;
+  margin: 0;
+  font-size: 24px;
+}
+
+.checkout-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  background-color: white;
+  color: #1976d2;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+
+  transition: background-color 0.2s ease;
+}
+
+.checkout-btn:hover {
+  background-color: #e3f2fd;
+}

@@ -1,0 +1,30 @@
+<div *ngFor="let product of products; trackBy: trackById" class="product-card" style="background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px;">
+  <h3>
+    <a [title]="product.name + ' details'" [routerLink]="['/products', product.id]">
+      {{ product.name }}
+    </a>
+  </h3>
+
+  <p *ngIf="product.description">
+    Description: {{ product.description }}
+  </p>
+
+  <p id="stock" *ngIf="product.stock > 5" style="color: green">
+    Stock: {{product.stock}}
+  </p>
+
+  <p id="stock" *ngIf="product.stock <= 5 && product.stock >= 1"   style="color:orange">
+    Stock: {{product.stock}}
+  </p>
+
+
+  <p id="stock" *ngIf="product.stock == 0" style="color: red">
+    Stock: {{product.stock}}
+    Agotado
+  </p>
+
+  <button type="button" (click)="share()">Share</button>
+
+  <app-product-alerts [product]="product" (notify)="onNotify()"></app-product-alerts>
+</div>
+

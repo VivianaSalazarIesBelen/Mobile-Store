@@ -1,0 +1,17 @@
+<div *ngIf="provider; else noProvider">
+  <h3>Provider: {{ provider.name }}</h3>
+  <p>Contact: {{ provider.contact }}</p>
+
+  <h4>Products from this provider:</h4>
+  <ul>
+    <li *ngFor="let prod of providerProducts; trackBy: trackById">
+      {{ prod.name }} - {{ prod.price | currency }}
+    </li>
+  </ul>
+</div>
+
+<ng-template #noProvider>
+  <p>Provider not found.</p>
+</ng-template>
+
+<a routerLink="/">Back to Store</a>

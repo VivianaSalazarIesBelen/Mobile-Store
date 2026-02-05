@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<h2>Product Details</h2>
+
+<div *ngIf="product; else noProduct">
+  <h3>{{ product.name }}</h3>
+  <p>Provider: <a [routerLink]="['/providers', product.providerId]">View Info</a></p>
+  <h4>Price: {{ product.price | currency }}</h4>
+  <p>Description: {{ product.description }}</p>
+
+  <p id="stock" *ngIf="product.stock > 5" style="color: green">
+    Stock: {{product.stock}}
+  </p>
+
+  <p id="stock" *ngIf="product.stock <= 5 && product.stock >= 1"  style="color:orange">
+    Stock: {{product.stock}}
+  </p>
+
+
+  <p id="stock" *ngIf="product.stock == 0" style="color: red">
+    Stock: {{product.stock}}
+    Agotado
+  </p>
+
+
+
+  <button *ngIf="product.stock > 0" type="button" (click)="addToCart(product)">Buy</button>
+
+  <button *ngIf="product.stock === 0" style="background-color: red" type="button" >Agotado</button>
+
+</div>
+
+<ng-template #noProduct>
+  <p>Product not found.</p>
+</ng-template>
+
+</body>
+</html>
+
+
